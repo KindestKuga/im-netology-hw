@@ -1,0 +1,12 @@
+%{ for group in ["webservers", "databases", "storage"] ~}
+[${group}]
+%{ for vm in groups[group] ~}
+${vm.name} ansible_host=${vm.network_interface[0].nat ? coalesce(vm.network_interface[0].nat_ip_address, vm.network_interface[0].ip_address) : vm.network_interface[0].ip_address} fqdn=${vm.fqdn}
+%{ endfor ~}
+
+%{ endfor ~}
+[all:vars]
+ansible_user=${ssh_user}
+%{ if bastion_public_ip != null ~}
+ansible_ssh_common_args='-o ProxyJump=${ssh_user}@${bastion_public_ip}'
+%{ endif ~}

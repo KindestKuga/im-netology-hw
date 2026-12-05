@@ -19,6 +19,9 @@
 | [netology-051-replication-part-2](netology-051-replication-part-2/README.md) | PostgreSQL, Docker Compose, postgres_fdw, шардинг | вертикальное разделение таблиц и горизонтальный шардинг на три PostgreSQL-узла, маршрутизация INSERT через CREATE RULE |
 | [netology-054-docker-compose](netology-054-docker-compose/README.md) | Docker, Docker Compose, Registry, Portainer | сборка и публикация образа, диагностика портов и сигналов, общие bind mounts, Compose include и развёртывание через Portainer |
 | [netology-055-docker-practice](netology-055-docker-practice/README.md) | Docker, FastAPI, MySQL, Terraform, Yandex Cloud | приложение с БД за Nginx и HAProxy, облачное развёртывание, registry и сканирование образа, бэкапы по cron и разбор слоёв образа |
+| [netology-057-terraform-intro](netology-057-terraform-intro/README.md) | Введение в Terraform | Nginx в Docker, MySQL на удалённой ВМ через Docker context и повторный запуск Nginx в OpenTofu |
+| [netology-058-terraform-yandex-cloud](netology-058-terraform-yandex-cloud/README.md) | Основы Terraform. Yandex Cloud | две ВМ, параметры через переменные, вывод адресов и выход в интернет через NAT Gateway без публичных IP на ВМ |
+| [netology-059-terraform-control-structures](netology-059-terraform-control-structures/README.md) | Управляющие конструкции в коде Terraform | web и БД через count и for_each, отдельная ВМ с тремя дисками, Ansible inventory и SSH через bastion |
 
 
 ## Как читать

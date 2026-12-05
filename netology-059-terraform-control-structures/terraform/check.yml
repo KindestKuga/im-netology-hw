@@ -1,0 +1,14 @@
+---
+- name: Check connectivity to the lab VMs
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Wait until SSH and Python are ready
+      ansible.builtin.wait_for_connection:
+        connect_timeout: 5
+        sleep: 5
+        timeout: 240
+
+    - name: Check Ansible ping
+      ansible.builtin.ping:
