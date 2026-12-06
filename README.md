@@ -22,6 +22,7 @@
 | [netology-057-terraform-intro](netology-057-terraform-intro/README.md) | Введение в Terraform | Nginx в Docker, MySQL на удалённой ВМ через Docker context и повторный запуск Nginx в OpenTofu |
 | [netology-058-terraform-yandex-cloud](netology-058-terraform-yandex-cloud/README.md) | Основы Terraform. Yandex Cloud | две ВМ, параметры через переменные, вывод адресов и выход в интернет через NAT Gateway без публичных IP на ВМ |
 | [netology-059-terraform-control-structures](netology-059-terraform-control-structures/README.md) | Управляющие конструкции в коде Terraform | web и БД через count и for_each, отдельная ВМ с тремя дисками, Ansible inventory и SSH через bastion |
+| [netology-060-terraform-modules](netology-060-terraform-modules/README.md) | Продвинутые методы работы с Terraform | модули ВМ и VPC, импорт ресурсов, раздельные state для сети и ВМ, Managed MySQL, Object Storage и Vault |
 
 
 ## Как читать
