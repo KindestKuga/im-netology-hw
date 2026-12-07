@@ -1,0 +1,46 @@
+stages: [plan, lifecycle]
+
+default:
+  image:
+    name: hashicorp/terraform:1.12.2@sha256:c4b30ae05e403a45b212608872339aa7bb335ff864208ddb73f4bf1875adcd1c
+    entrypoint: [""]
+  tags: [knight-runner]
+  before_script:
+    - |
+      set -eu
+      umask 077
+      lab=$(mktemp -d /tmp/netology-061.XXXXXX)
+      src="$CI_PROJECT_DIR/netology/netology-061-terraform-team/ci/local"
+      cp "$src/main.tf" "$src/.terraform.lock.hcl" "$lab/"
+      cd "$lab"
+      tf() { env -i PATH="$PATH" HOME="$lab" TF_IN_AUTOMATION=1 terraform "$@"; }
+      tf fmt -check
+      tf init -input=false -lockfile=readonly -no-color
+      tf validate -no-color
+
+plan:
+  stage: plan
+  script:
+    - tf plan -input=false -no-color
+
+lifecycle:
+  stage: lifecycle
+  when: manual
+  allow_failure: false
+  manual_confirmation: "Create, check and destroy one temporary file inside this job?"
+  script:
+    - |
+      cleanup() {
+        result=$?
+        trap - EXIT
+        tf destroy -input=false -auto-approve -no-color || exit 1
+        test ! -e netology-061.txt || exit 1
+        resources=$(tf state list) || exit 1
+        test -z "$resources" || exit 1
+        printf '%s\n' 'Cleanup verified: file absent, state empty.'
+        exit "$result"
+      }
+      trap cleanup EXIT
+      tf apply -input=false -auto-approve -no-color
+      content=$(cat netology-061.txt)
+      test "$content" = netology-061
