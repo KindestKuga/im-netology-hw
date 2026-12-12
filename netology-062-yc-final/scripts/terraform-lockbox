@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set +x
+set -euo pipefail
+
+unset TF_VAR_db_password TF_LOG TF_LOG_CORE TF_LOG_PROVIDER TF_LOG_PATH
+usage() {
+  printf 'Usage: %s {standalone|cluster} {plan|console} [options]\n' "$0" >&2
+  printf '       %s {standalone|cluster} apply /absolute/path/to/saved.tfplan\n' "$0" >&2
+  exit 2
+}
+
+case ${1:-} in standalone|cluster) environment=$1 ;; *) usage ;; esac
+shift
+case ${1:-} in plan|apply|console) command=$1 ;; *) usage ;; esac
+shift
+
+: "${LOCKBOX_ID:?Set the secret ID from bootstrap}"
+: "${LOCKBOX_VERSION:?Set the approved Lockbox version ID}"
+: "${TF_BIN:?Set the absolute path to Terraform}"
+if [[ $TF_BIN != /* || ! -f $TF_BIN || ! -x $TF_BIN ]]; then
+  printf 'TF_BIN must be an absolute path to an executable file\n' >&2
+  exit 2
+fi
+
+root=$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../terraform/environments/$environment" && pwd)
+binding=$(jq -cn --arg profile "$environment" --arg secret_id "$LOCKBOX_ID" \
+  --arg version_id "$LOCKBOX_VERSION" '{profile:$profile,secret_id:$secret_id,version_id:$version_id}')
+
+if [[ $command == apply ]]; then
+  [[ $# == 1 && $1 == /* && -f $1 ]] || usage
+  # A saved plan does not keep or compare ephemeral values on its own.
+  if ! "$TF_BIN" -chdir="$root" show -json "$1" |
+    jq -e --argjson expected "$binding" '.variables.lockbox.value == $expected' >/dev/null; then
+    printf 'Saved plan does not match the selected deployment and Lockbox version; replan.\n' >&2
+    exit 1
+  fi
+else
+  set -- "$@" "-var=lockbox=$binding"
+fi
+
+password=$(yc lockbox payload get --id "$LOCKBOX_ID" --version-id "$LOCKBOX_VERSION" --key password)
+if [[ ! $password =~ ^[A-Za-z0-9]{20,128}$ ]]; then
+  printf 'Lockbox returned an unexpected password format\n' >&2
+  exit 1
+fi
+
+TF_VAR_db_password=$password exec "$TF_BIN" -chdir="$root" "$command" "$@"

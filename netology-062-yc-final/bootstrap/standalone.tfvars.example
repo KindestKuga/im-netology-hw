@@ -1,0 +1,3 @@
+folder_id   = "REPLACE_WITH_STANDALONE_FOLDER_ID"
+bucket_name = "replace-with-unique-standalone-state-bucket"
+name        = "netology-final-standalone"

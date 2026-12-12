@@ -24,6 +24,7 @@
 | [netology-059-terraform-control-structures](netology-059-terraform-control-structures/README.md) | Управляющие конструкции в коде Terraform | web и БД через count и for_each, отдельная ВМ с тремя дисками, Ansible inventory и SSH через bastion |
 | [netology-060-terraform-modules](netology-060-terraform-modules/README.md) | Продвинутые методы работы с Terraform | модули ВМ и VPC, импорт ресурсов, раздельные state для сети и ВМ, Managed MySQL, Object Storage и Vault |
 | [netology-061-terraform-team](netology-061-terraform-team/README.md) | Использование Terraform в команде | перенос state в S3, блокировка, линтеры, валидация переменных и GitLab CI |
+| [netology-062-yc-final](netology-062-yc-final/README.md) | Итоговый проект: облачная инфраструктура и Terraform | Docker Compose, Nginx и FastAPI с приватной MySQL в Yandex Cloud; конфигурация для Docker Swarm |
 
 
 ## Как читать

@@ -1,0 +1,7 @@
+*
+!app/
+!app/main.py
+!app/requirements.txt
+!source/
+!source/LICENSE
+!Dockerfile

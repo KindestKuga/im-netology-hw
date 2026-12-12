@@ -1,0 +1,18 @@
+# Use the dedicated standalone folder and your own public IPv4 /32.
+folder_id      = "REPLACE_WITH_DEDICATED_FOLDER_ID"
+ssh_cidr       = "192.0.2.20/32"
+ssh_public_key = "REPLACE_WITH_CONTENTS_OF_YOUR_PUB_FILE"
+
+# Change only the placement that needs to move. Review replacements after deployment.
+web_zone = "ru-central1-a" # VM, web subnet and reserved IPv4
+db_zone  = "ru-central1-a" # MySQL host and DB subnet
+
+# vm = { platform_id = "standard-v3" }
+# Other defaults are in variables.tf.
+# Passwords must come from the launcher and TF_VAR_schema_password, not this file.
+
+# Optional MySQL daily backups (default: keep seven days, start at 03:00 UTC).
+# mysql = {
+#   backup_retain_period_days = 14
+#   backup_window_start       = { hours = 4, minutes = 15 } # UTC
+# }

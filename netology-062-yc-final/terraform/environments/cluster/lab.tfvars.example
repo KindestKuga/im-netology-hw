@@ -1,0 +1,26 @@
+# Use the dedicated cluster folder and your own public IPv4 /32.
+folder_id      = "REPLACE_WITH_CLUSTER_FOLDER_ID"
+ssh_cidr       = "192.0.2.20/32"
+ssh_public_key = "REPLACE_WITH_CONTENTS_OF_YOUR_PUB_FILE"
+
+# Switch zones by logical key, not by changing the key. Moving zones can replace resources.
+manager_zones = {
+  manager-1 = "ru-central1-a"
+  manager-2 = "ru-central1-d"
+  manager-3 = "ru-central1-e"
+}
+mysql_zones = {
+  mysql-1 = "ru-central1-a"
+  mysql-2 = "ru-central1-d"
+  # mysql-3 = "ru-central1-e" # Optional; confirm zone availability for the preset.
+}
+bastion_zone = "ru-central1-a"
+nlb_ip_zone  = "ru-central1-a" # Changing this can replace the public NLB IP.
+
+# vm = { platform_id = "standard-v3" } # Managers; the bastion retains its own defaults.
+
+# Optional MySQL daily backups (default: keep seven days, start at 03:00 UTC).
+# mysql = {
+#   backup_retain_period_days = 14
+#   backup_window_start       = { hours = 4, minutes = 15 } # UTC
+# }

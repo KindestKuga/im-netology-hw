@@ -1,0 +1,18 @@
+services:
+  proxy:
+    ports:
+      - '${WEB_BIND:-0.0.0.0}:${HTTPS_PORT:-443}:443'
+    volumes:
+      - ./deploy/nginx-tls.conf:/etc/nginx/conf.d/default.conf:ro
+      - type: bind
+        source: ${TLS_LIVE_DIR:-/etc/letsencrypt/live/netology-final}
+        target: /etc/letsencrypt/live/netology-final
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${TLS_ARCHIVE_DIR:-/etc/letsencrypt/archive/netology-final}
+        target: /etc/letsencrypt/archive/netology-final
+        read_only: true
+        bind:
+          create_host_path: false

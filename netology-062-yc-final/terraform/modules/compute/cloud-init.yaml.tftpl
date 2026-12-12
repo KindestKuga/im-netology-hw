@@ -1,0 +1,38 @@
+#cloud-config
+users:
+  - name: lab
+    lock_passwd: true
+    shell: /bin/bash
+    sudo: 'ALL=(ALL) NOPASSWD:ALL'
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+ssh_pwauth: false
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-netology-062.conf
+    permissions: '0644'
+    content: ${ssh_hardening}
+%{ if install_docker ~}
+  - path: /usr/local/sbin/capstone-block-metadata
+    permissions: '0755'
+    content: |
+      #!/bin/sh
+      set -eu
+      iptables -C DOCKER-USER -d 169.254.169.254/32 -j REJECT 2>/dev/null ||
+        iptables -I DOCKER-USER 1 -d 169.254.169.254/32 -j REJECT
+  - path: /etc/systemd/system/docker.service.d/10-capstone-metadata.conf
+    permissions: '0644'
+    content: |
+      [Service]
+      ExecStartPost=/usr/local/sbin/capstone-block-metadata
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - ca-certificates
+  - curl
+  - jq
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, docker]
+  - [systemctl, restart, docker]
+%{ endif ~}

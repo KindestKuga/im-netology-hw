@@ -1,0 +1,11 @@
+services:
+  web:
+    environment:
+      DB_SSL_CA: /etc/capstone/mysql-ca.pem
+    volumes:
+      - type: bind
+        source: ${DB_CA_FILE:?DB_CA_FILE is required}
+        target: /etc/capstone/mysql-ca.pem
+        read_only: true
+        bind:
+          create_host_path: false

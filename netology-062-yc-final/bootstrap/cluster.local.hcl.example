@@ -1,0 +1,2 @@
+# Copy to an ignored *.local.hcl; use an absolute path outside the repository.
+path = "/absolute/private/netology-062/cluster/bootstrap.tfstate"

@@ -1,0 +1,26 @@
+services:
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: virtd
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root
+    secrets: [mysql_root, db_password]
+    volumes:
+      - mysql_local:/var/lib/mysql
+      - ./db/local-init.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
+      - ./db/init.sql:/opt/capstone/init.sql:ro
+    healthcheck:
+      test: [CMD, mysqladmin, ping, --protocol=tcp, -h, 127.0.0.1, --silent]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+volumes:
+  mysql_local:
+secrets:
+  mysql_root:
+    file: ${LOCAL_ROOT_PASSWORD_FILE:?LOCAL_ROOT_PASSWORD_FILE is required}

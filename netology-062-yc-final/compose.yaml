@@ -1,0 +1,38 @@
+services:
+  web:
+    image: ${APP_IMAGE:?APP_IMAGE is required}
+    init: true
+    restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
+    environment:
+      DB_HOST: ${DB_HOST:?DB_HOST is required}
+      DB_NAME: ${DB_NAME:?DB_NAME is required}
+      DB_USER: ${DB_USER:?DB_USER is required}
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '2'}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+  proxy:
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    ports:
+      - '${WEB_BIND:-0.0.0.0}:${WEB_PORT:-80}:80'
+    volumes:
+      - ./deploy/nginx-http.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/nginx-write-limit.conf:/etc/nginx/conf.d/00-write-limit.conf:ro
+      - ./deploy/nginx-app.inc:/etc/nginx/site.inc:ro
+      - ./deploy/mission.html:/usr/share/nginx/html/mission.html:ro
+      - ./runtime/acme:/var/www/acme:ro
+    logging:
+      driver: json-file
+      options: {max-size: 5m, max-file: '2'}
+secrets:
+  db_password:
+    file: ${APP_PASSWORD_FILE:?APP_PASSWORD_FILE is required}

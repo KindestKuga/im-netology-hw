@@ -1,0 +1,4 @@
+# Backend settings for Terraform init, not for plan. Copy outside Git as backend.local.hcl.
+# Set bucket to the bootstrap bucket_name output for this layout (Standalone or Cluster).
+# The root already sets the state key and locking. Do not put credentials here.
+bucket = "replace-with-this-environments-state-bucket"

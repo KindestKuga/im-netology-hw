@@ -1,0 +1,3 @@
+folder_id   = "REPLACE_WITH_CLUSTER_FOLDER_ID"
+bucket_name = "replace-with-unique-cluster-state-bucket"
+name        = "netology-final-cluster"
